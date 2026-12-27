@@ -1,0 +1,30 @@
+// Modified for the unofficial Cozycraft Fabric 26.1.2 port of Questlog 3.6.0. See NOTICE.
+package org.infernalstudios.questlog.core.quests.objectives.item;
+
+import org.infernalstudios.questlog.trigger.TriggerEntityEvent;
+import com.google.gson.JsonObject;
+import net.minecraft.server.level.ServerPlayer;
+
+public class ItemDropObjective extends AbstractItemObjective {
+
+    public ItemDropObjective(JsonObject definition) {
+        super(definition);
+    }
+
+    @Override
+    public void registerEventListeners() {
+        super.registerEventListeners();
+        this.addListener(TriggerEntityEvent.TossItem.class, this::onItemDrop);
+    }
+
+    private void onItemDrop(TriggerEntityEvent.TossItem event) {
+        if (this.isCompleted() || this.getParent() == null) return;
+        if (
+                event.entity instanceof ServerPlayer player &&
+                        this.getParent().manager.player.equals(player) &&
+                        this.test(event.item)
+        ) {
+            this.setUnits(this.getUnits() + event.item.getCount());
+        }
+    }
+}

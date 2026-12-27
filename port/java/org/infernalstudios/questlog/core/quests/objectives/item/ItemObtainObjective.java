@@ -1,0 +1,43 @@
+// Modified for the unofficial Cozycraft Fabric 26.1.2 port of Questlog 3.6.0. See NOTICE.
+package org.infernalstudios.questlog.core.quests.objectives.item;
+
+import org.infernalstudios.questlog.trigger.TriggerPlayerEvent;
+import com.google.gson.JsonObject;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+
+public class ItemObtainObjective extends AbstractItemObjective {
+
+    private int ticksUntilCheck = 0;
+
+    public ItemObtainObjective(JsonObject definition) {
+        super(definition);
+    }
+
+    @Override
+    public void registerEventListeners() {
+        super.registerEventListeners();
+        this.addListener(TriggerPlayerEvent.Tick.class, this::onPlayerTick);
+    }
+
+    private void onPlayerTick(TriggerPlayerEvent.Tick event) {
+        if (this.isCompleted() || this.getParent() == null) return;
+
+        if (event.player instanceof ServerPlayer player && this.getParent().manager.player.equals(player) && --ticksUntilCheck <= 0) {
+
+            int currentCount = 0;
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                ItemStack stack = player.getInventory().getItem(i);
+                if (this.test(stack)) {
+                    currentCount += stack.getCount();
+                }
+            }
+
+            if (currentCount > this.getUnits()) {
+                this.setUnits(currentCount);
+            }
+
+            this.ticksUntilCheck = 10;
+        }
+    }
+}

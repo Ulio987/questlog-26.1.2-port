@@ -1,0 +1,12 @@
+Questlog 3.6.0
+Copyright 2024 SwanX1
+Author: Infernal Studios
+Designed by Nekomaster1000 and developed by SwanX1 & Evanbones
+https://github.com/infernalstudios/Questlog
+Licensed under the Apache License, Version 2.0. See LICENSE and LICENSE-original.txt.
+
+Unofficial Cozycraft port for Minecraft 26.1.2 Fabric, 2026.
+Changes include Fabric registration, networking, quest events, storage, permissions,
+GUI rendering and input, asset metadata, and packaging. The modified Java sources
+are marked. Modified resource files are listed in PORT-CHANGES.txt.
+This build is independent of Infernal Studios and is not an official release.

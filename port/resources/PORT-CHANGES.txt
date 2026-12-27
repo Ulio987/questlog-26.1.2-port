@@ -1,0 +1,45 @@
+Modified for the unofficial Cozycraft 26.1.2 Fabric port: fabric.mod.json, pack.mcmeta, questlog.mixins.json, questlog.fabric.mixins.json. See NOTICE.
+Cozycraft revision 2: added IME focus and composition support for Questlog text fields and forwarded preedit events through the editor scroll panels.
+Modified item component syntax for Minecraft 26.1.2 in the following presets:
+assets/questlog/presets/objectives/obtain_enchanted_item.json
+assets/questlog/presets/objectives/obtain_named_item.json
+assets/questlog/presets/quests/enchanted_book_reward.json
+assets/questlog/presets/quests/obtain_enchanted_item_quest.json
+assets/questlog/presets/quests/obtain_named_item_quest.json
+Cozycraft revision 3: light GUI, active-pack inventory button, hover rendering and search field alignment. Original new/replacement GUI resources:
+assets/questlog/textures/gui/questlog.png
+assets/questlog/textures/gui/quest_page.png
+assets/questlog/textures/gui/questlog_tab.png
+assets/questlog/textures/gui/quest_peripherals.png
+assets/questlog/textures/gui/questlog_search_tab_buttons.png
+assets/questlog/textures/gui/editor_chapter_plus.png
+assets/questlog/textures/gui/editor_chapter_gear.png
+assets/questlog/textures/gui/editor_quest_plus.png
+assets/questlog/textures/gui/editor_cross.png
+assets/questlog/textures/gui/editor_cross_highlighted.png
+assets/questlog/textures/gui/editor_duplicate.png
+assets/questlog/textures/gui/editor_duplicate_highlighted.png
+assets/questlog/textures/gui/editor_gear.png
+assets/questlog/textures/gui/editor_gear_highlighted.png
+assets/questlog/textures/gui/editor_plus.png
+assets/questlog/textures/gui/editor_plus_highlighted.png
+assets/questlog/textures/gui/editor_preset.png
+assets/questlog/textures/gui/editor_preset_highlighted.png
+assets/questlog/textures/gui/editor_tab_settings.png
+assets/questlog/textures/gui/editor_tab_settings_highlighted.png
+assets/questlog/textures/gui/editor_tab_settings_selected.png
+assets/questlog/textures/gui/editor_tab_rewards.png
+assets/questlog/textures/gui/editor_tab_rewards_highlighted.png
+assets/questlog/textures/gui/editor_tab_rewards_selected.png
+assets/questlog/textures/gui/editor_tab_prerequisites.png
+assets/questlog/textures/gui/editor_tab_prerequisites_highlighted.png
+assets/questlog/textures/gui/editor_tab_prerequisites_selected.png
+assets/questlog/textures/gui/editor_tab_objectives.png
+assets/questlog/textures/gui/editor_tab_objectives_highlighted.png
+assets/questlog/textures/gui/editor_tab_objectives_selected.png
+
+Cozycraft revision 4: original framed journal, editor buttons, text fields, chapter markers, search, list highlights, menu and progress styling. Inventory tab, its badge and input behavior unchanged from revision 3. Additional atlas: assets/questlog/textures/gui/journal_controls.png.
+Adjusted the editor viewport. Localized toggle buttons and the chapter list heading in assets/questlog/lang/en_us.json and zh_cn.json.
+Cozycraft revision 5: simplified the honey wood frame, defined the list paper and its hover bounds, redrew chapter tabs and their hover states, centered button labels, and sized title rules to the content margins. Existing inventory tab assets and controls are unchanged.
+
+Cozycraft revision 6: restored all original Questlog artwork in the JAR. The optional journal controls and inventory tab are supplied by an external resource pack. Added stock rendering fallbacks.
